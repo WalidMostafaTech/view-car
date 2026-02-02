@@ -1,0 +1,68 @@
+{
+  "home": "Home",
+  "about": "About Us",
+  "services": "Our Services",
+  "projects": "Our Projects",
+  "partners": "Our Partners",
+  "blog": "Blog",
+  "contact": "Contact Us",
+
+  "more": "More",
+  "loading": "Loading",
+  "noData": "No data to show",
+  "phone": "Phone",
+  "whatsapp": "WhatsApp",
+  "shareBlog": "Share Blog",
+  "dateBlog": "Publish Date",
+  "linkCopied": "Link Copied",
+
+  "ContactUsSection": {
+    "title": "Contact",
+    "subtitle": "Get in Touch",
+    "description": "Our team is ready to answer your inquiries and provide the support you need to achieve your vision with full professionalism.",
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "message": "Message"
+    },
+    "placeholders": {
+      "name": "Sender Name",
+      "email": "example@example.com",
+      "phone": "Phone Number",
+      "message": "Your Message"
+    },
+    "buttons": {
+      "send": "Send",
+      "sending": "Sending..."
+    },
+    "errors": {
+      "name": "Name is required",
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Invalid phone number",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email address",
+      "message": "Message is required"
+    },
+    "contacts": {
+      "email": "Email",
+      "phone": "Phone Number"
+    },
+    "feedback": {
+      "success": "Your message has been sent successfully. We will contact you soon.",
+      "error": "An error occurred while sending. Please try again."
+    }
+  },
+
+  "NotFound": {
+    "title": "Page Not Found",
+    "goHome": "Go Home"
+  },
+
+  "ErrorPage": {
+    "title": "An unexpected error occurred",
+    "description": "There was a problem loading the page. Please try again later.",
+    "reload": "Reload page",
+    "goHome": "Go to Home"
+  }
+}

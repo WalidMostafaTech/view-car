@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #055007;
+  --color-primary-light: #dbe6dc;
+  --color-background: #ffffff;
+  --color-text: #5e6065;
+  --color-border: #d3d3d3;
+}
+
+/* remove input number arrows */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* fix hover in mobile */
+@custom-variant hover (&:hover);
+
+@layer {
+  body {
+    @apply bg-background text-text font-['El_Messiri'];
+  }
+
+  .sectionPadding {
+    @apply py-8 lg:py-14;
+  }
+
+  .mainBtn {
+    @apply bg-primary text-white capitalize py-1 px-4 rounded-md cursor-pointer
+    flex items-center justify-center gap-1 shadow-none shadow-primary/50 transition-all duration-300;
+
+    &:hover,
+    &.active {
+      @apply shadow-md -translate-y-0.5;
+    }
+  }
+
+  .navLink {
+    @apply transition duration-500 capitalize cursor-pointer;
+
+    &.active,
+    &:hover {
+      @apply text-primary scale-105;
+    }
+  }
+
+  .mobileNavLink {
+    @apply transition-all duration-500 capitalize cursor-pointer relative py-1.5;
+
+    &::after {
+      content: "";
+      @apply absolute top-1/2 start-0 -translate-y-1/2 w-0 h-2 opacity-0 bg-primary transition-all duration-500;
+    }
+
+    &.active,
+    &:hover {
+      @apply text-primary ps-4;
+
+      &::after {
+        @apply w-3 rounded-e-full opacity-100;
+      }
+    }
+  }
+}
