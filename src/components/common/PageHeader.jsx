@@ -7,7 +7,7 @@ const PageHeader = ({ title, description }) => {
             {title}
           </h2>
         )}
-        {description && <p>{description}</p>}
+        {description && <p className="lg:max-w-4xl">{description}</p>}
       </hgroup>
     </div>
   );

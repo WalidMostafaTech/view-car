@@ -1,6 +1,6 @@
 import BlogCard from "../../components/cards/BlogCard";
-import EmptyData from "../../components/sections/EmptyData";
-import PageHeader from "../../components/sections/PageHeader";
+import EmptyData from "../../components/commonSections/EmptyData";
+import PageHeader from "../../components/common/PageHeader";
 import image from "../../assets/images/image.png";
 
 const Blog = () => {

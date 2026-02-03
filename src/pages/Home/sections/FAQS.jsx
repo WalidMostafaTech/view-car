@@ -35,9 +35,9 @@ const FAQS = () => {
 
   return (
     <section id="Faqs" className="sectionPadding bg-gray-100">
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-5 xl:grid-cols-8 gap-8 items-start container">
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-5 xl:grid-cols-8 gap-8 items-start container xl:max-w-7xl mx-auto">
         {/* ===== Image ===== */}
-        <div className="relative hidden lg:block lg:col-span-2 xl:col-span-3 h-[400px]">
+        <div className="relative hidden lg:block lg:col-span-2 xl:col-span-3 aspect-square">
           <img
             src={image}
             alt="faq"
@@ -67,7 +67,7 @@ const FAQS = () => {
                   className="w-full flex justify-between p-4 cursor-pointer text-black"
                 >
                   <span className="font-medium flex-1 text-start">
-                    {index + 1}. {item.question}
+                    {item.question}
                   </span>
 
                   <div className="relative w-6 h-6 text-xl">

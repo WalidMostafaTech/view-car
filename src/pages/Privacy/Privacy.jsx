@@ -1,6 +1,6 @@
 import ListSection from "../../components/common/ListSection";
 import TitleAndDescription from "../../components/common/TitleAndDescription";
-import PageHeader from "../../components/sections/PageHeader";
+import PageHeader from "../../components/common/PageHeader";
 
 const Privacy = () => {
   const list = [

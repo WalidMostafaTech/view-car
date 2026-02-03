@@ -5,15 +5,15 @@ const Footer = () => {
   const quickLinks = [
     { id: 1, name: "الرئيسية", href: "/" },
     { id: 2, name: "من نحن", href: "/about-us" },
-    { id: 3, name: "مزايانا", href: "/services" },
-    { id: 4, name: "الاسئلة الشائعة", href: "/faq" },
-    { id: 6, name: "اتصل بنا", href: "/contact-us" },
+    { id: 3, name: "مزايانا", href: "/#Features" },
+    { id: 4, name: "الاسئلة الشائعة", href: "/#Faqs" },
+    { id: 6, name: "اتصل بنا", href: "/#Contact" },
   ];
 
   const privacyLinks = [
     { id: 1, name: "سياسة الخصوصية", href: "/privacy" },
-    { id: 2, name: "الشروط والاحكام", href: "/" },
-    { id: 3, name: "اتفاقية المستخدم", href: "/" },
+    { id: 2, name: "الشروط والاحكام", href: "/terms" },
+    { id: 3, name: "اتفاقية المستخدم", href: "/user-agreement" },
   ];
 
   return (

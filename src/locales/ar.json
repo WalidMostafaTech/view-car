@@ -1,12 +1,4 @@
 {
-  "home": "الرئيسية",
-  "about": "من نحن",
-  "services": "خدماتنا",
-  "projects": "مشاريعنا",
-  "partners": "شركاءنا",
-  "blog": "المدونة",
-  "contact": "تواصل معنا",
-
   "ContactUsSection": {
     "title": "التواصل",
     "subtitle": "اتصل بنا",

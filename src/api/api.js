@@ -8,8 +8,17 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
-    lang: localStorage.getItem("lang") || "ar",
   },
 });
+
+api.interceptors.request.use(
+  (config) => {
+    const lang = localStorage.getItem("lang") || "ar";
+    config.headers.lang = lang;
+
+    return config;
+  },
+  (error) => Promise.reject(error),
+);
 
 export default api;

@@ -1,8 +1,11 @@
 import { IoMdClose } from "react-icons/io";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { FaCar } from "react-icons/fa";
 
-const MobileNav = ({ links, isOpen, onClose, t }) => {
+const MobileNav = ({ links, isOpen, onClose }) => {
+  const location = useLocation();
+
   return (
     <>
       {/* Overlay */}
@@ -21,23 +24,41 @@ const MobileNav = ({ links, isOpen, onClose, t }) => {
         <div className="flex justify-end p-4">
           <button
             onClick={onClose}
-            className="text-2xl text-primary cursor-pointer border border-myGold p-1 rounded"
+            className="text-xl text-white bg-primary cursor-pointer p-1 rounded-full"
           >
             <IoMdClose />
           </button>
         </div>
 
         <nav className="flex flex-col px-4">
-          {links.map((link) => (
-            <NavLink
-              key={link.id}
-              to={link.href}
-              onClick={onClose}
-              className="mobileNavLink"
-            >
-              {link.name}
-            </NavLink>
-          ))}
+          {links.map((link) => {
+            const isHashLink = link.href.includes("#");
+            const isActive = isHashLink
+              ? location.pathname + location.hash === link.href
+              : false;
+
+            return isHashLink ? (
+              <Link
+                key={link.id}
+                to={link.href}
+                onClick={onClose}
+                className={`mobileNavLink ${isActive ? "active" : ""}`}
+              >
+                <span>{link.name}</span>
+                <FaCar />
+              </Link>
+            ) : (
+              <NavLink
+                key={link.id}
+                to={link.href}
+                onClick={onClose}
+                className="mobileNavLink"
+              >
+                <span>{link.name}</span>
+                <FaCar />
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="flex flex-col gap-3 p-4">

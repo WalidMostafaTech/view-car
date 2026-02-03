@@ -6,7 +6,7 @@ const TitleAndDescription = ({ title, description }) => {
           {title}
         </h2>
       )}
-      {description && <p className="text-black">{description}</p>}
+      {description && <p className="text-black max-w-4xl">{description}</p>}
     </hgroup>
   );
 };

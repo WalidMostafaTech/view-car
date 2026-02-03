@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { getSettings } from "../../services/mainServices";
+import { getSettings } from "../../api/mainServices";
 
 export const fetchSetting = createAsyncThunk(
   "setting/fetchSetting",

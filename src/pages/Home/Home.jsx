@@ -2,7 +2,7 @@ import Hero from "./sections/Hero";
 import OurFeatures from "./sections/OurFeatures";
 import FAQS from "./sections/FAQS";
 import Banner from "./sections/Banner";
-import ContactUsSection from "../../components/sections/ContactUsSection";
+import ContactUsSection from "../../components/commonSections/ContactUsSection";
 
 const Home = () => {
   return (

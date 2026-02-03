@@ -5,8 +5,8 @@ import Header from "./components/layout/Header/Header";
 import Footer from "./components/layout/Footer/Footer";
 import { useDispatch } from "react-redux";
 import { fetchSetting } from "./store/setting/setting";
-import ScrollToTopBtn from "./components/common/ScrollToTopBtn";
-import ScrollToHash from "./components/common/ScrollToHash";
+import ScrollToTopBtn from "./components/behaviors/ScrollToTopBtn";
+import ScrollToHash from "./components/behaviors/ScrollToHash";
 
 function App() {
   const { pathname } = useLocation();

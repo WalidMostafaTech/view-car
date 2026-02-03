@@ -21,8 +21,11 @@ const LanguageSwitcher = () => {
 
   return (
     <>
-      <button onClick={handleToggle} className="mainBtn light">
-        <span className="font-semibold">
+      <button
+        onClick={handleToggle}
+        className="flex items-center justify-center gap-1 text-primary border shadow shadow-primary/50 py-2 px-2 rounded-full cursor-pointer"
+      >
+        <span className="font-semibold mt-1 leading-0">
           {lang === "en" ? "العربية" : "English"}
         </span>
         <RiGlobalLine />

@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { GoArrowLeft } from "react-icons/go";
 import { HiOutlineMail } from "react-icons/hi";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
-import { sendContact } from "../../services/mainServices";
+import { sendContact } from "../../api/mainServices";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
@@ -240,7 +239,7 @@ const ContactUsSection = () => {
           </div>
 
           {/* Submit */}
-          <button className="mainBtn w-full py-3!" disabled={isPending}>
+          <button className="mainBtn w-full" disabled={isPending}>
             {isPending
               ? t("ContactUsSection.buttons.sending")
               : t("ContactUsSection.buttons.send")}
@@ -249,10 +248,10 @@ const ContactUsSection = () => {
           {/* Feedback */}
           {feedback && (
             <div
-              className={`p-3 rounded-lg text-sm text-center ${
+              className={`p-3 rounded-lg text-sm text-center wrap-break-word ${
                 feedback.type === "success"
-                  ? "bg-green-600/20 text-green-400 border border-green-600"
-                  : "bg-red-600/20 text-red-400 border border-red-600"
+                  ? "bg-green-700/15 text-green-700 border border-green-700"
+                  : "bg-red-700/15 text-red-700 border border-red-700"
               }`}
             >
               {feedback.message}
@@ -261,24 +260,25 @@ const ContactUsSection = () => {
         </form>
 
         <div className="space-y-4">
-          <div className="h-[500px] hidden lg:block rounded-2xl overflow-hidden bg-white">
+          <div className="aspect-[3/2] hidden lg:block rounded-2xl overflow-hidden bg-white">
             <img src={image} alt="map" className="w-full h-full object-cover" />
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-6">
             {contactsList.map((item) => (
               <Link
+                key={item.id}
                 to={item.link}
                 target="_blank"
-                className="flex items-start gap-2 bg-white rounded-xl py-2 px-3"
+                className="flex items-start gap-2 bg-white"
               >
                 <div className="w-8 h-8 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center">
                   {item.icon}
                 </div>
 
-                <div>
+                <div className="space-y-3 leading-0">
                   <p className="font-bold text-xs text-black">{item.title}</p>
-                  <span className="text-[10px]">{item.description}</span>
+                  <span className="text-[12px]">{item.description}</span>
                 </div>
               </Link>
             ))}

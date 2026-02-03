@@ -1,5 +1,5 @@
-import PageHeader from "../../components/sections/PageHeader";
-import ContactUsSection from "../../components/sections/ContactUsSection";
+import PageHeader from "../../components/common/PageHeader";
+import ContactUsSection from "../../components/commonSections/ContactUsSection";
 import TitleAndDescription from "../../components/common/TitleAndDescription";
 import ListSection from "../../components/common/ListSection";
 

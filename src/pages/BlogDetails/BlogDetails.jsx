@@ -1,5 +1,5 @@
 import TitleAndDescription from "../../components/common/TitleAndDescription";
-import PageHeader from "../../components/sections/PageHeader";
+import PageHeader from "../../components/common/PageHeader";
 import image from "../../assets/images/image.png";
 import ListSection from "../../components/common/ListSection";
 
@@ -40,7 +40,7 @@ const BlogDetails = () => {
                 "فيو كار لتأجير السيارات والتتبع هي شريكك الموثوق لتجربة تنقل أكثر أمانًا وذكاءً واحترافية. نجمع"
               }
             />
-            <p>
+            <p className="mt-4">
               نقدم حلول تأجير مرنة تشمل الإيجار اليومي والشهري وطويل المدى،
               بإجراءات تعاقد سهلة وسريعة تضمن توفير الوقت والجهد وتمنح العملاء
               تجربة مريحة ومنظمة دون تعقيدات. نوفر أنظمة تتبع ذكية ومتطورة تتيح
@@ -57,7 +57,7 @@ const BlogDetails = () => {
             </p>
           </div>
 
-          <div className="w-full h-[400px] overflow-hidden rounded-xl order-1 lg:order-2">
+          <div className="w-full aspect-video overflow-hidden rounded-xl order-1 lg:order-2">
             <img src={image} alt="" className="w-full h-full object-cover" />
           </div>
         </div>

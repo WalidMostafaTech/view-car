@@ -4,13 +4,10 @@ import NavBar from "./NavBar";
 import MobileNav from "./MobileNav";
 import { TbMenuDeep } from "react-icons/tb";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-
-  const { t } = useTranslation();
 
   const links = [
     { id: 1, name: "الرئيسية", href: "/" },
@@ -32,7 +29,7 @@ const Header = () => {
           {/* Mobile menu */}
           <button
             onClick={() => setIsOpen(true)}
-            className="text-2xl lg:hidden text-primary cursor-pointer border border-myGold p-1 rounded"
+            className="text-3xl lg:hidden text-primary cursor-pointer"
           >
             <TbMenuDeep />
           </button>
@@ -62,7 +59,6 @@ const Header = () => {
         links={links}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
-        t={t}
       />
     </>
   );
