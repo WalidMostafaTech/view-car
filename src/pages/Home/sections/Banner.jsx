@@ -1,40 +1,89 @@
 import { Link } from "react-router-dom";
 import image from "../../../assets/images/image.png";
+import { motion } from "framer-motion";
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  },
+};
 
 const Banner = () => {
   return (
     <section
-      className="bg-no-repeat bg-center bg-cover relative"
+      className="bg-no-repeat bg-center bg-cover relative overflow-hidden"
       style={{
-        background: `url(${image})`,
+        backgroundImage: `url(${image})`,
       }}
     >
-      <div className="bg-primary/90 text-white inset-0 sectionPadding">
-        <div className="flex flex-col items-center justify-center text-center gap-4 max-w-2xl mx-auto p-4">
-          <p className="text-sm">ابدأ رحلتك الآن</p>
-          <h2 className="text-3xl font-bold">هل أنت مستعد للانطلاق؟</h2>
-          <p className="text-sm">
+      {/* Overlay */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="bg-primary/90 text-white sectionPadding"
+      >
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="flex flex-col items-center justify-center text-center gap-4 max-w-2xl mx-auto p-4"
+        >
+          <motion.p variants={fadeUp} className="text-sm">
+            ابدأ رحلتك الآن
+          </motion.p>
+
+          <motion.h2 variants={fadeUp} className="text-3xl font-bold">
+            هل أنت مستعد للانطلاق؟
+          </motion.h2>
+
+          <motion.p variants={fadeUp} className="text-sm leading-relaxed">
             انضم إلى آلاف الشركات التي تثق بمنصة الفرسان لإدارة أساطيلها. جرّب
             المنصة مجاناً اليوم واكتشف الفرق انضم إلى آلاف الشركات التي تثق
             بمنصة الفرسان لإدارة أساطيلها. جرّب المنصة مجاناً اليوم واكتشف الفرق
-          </p>
+          </motion.p>
 
-          <div className="flex items-center justify-center flex-wrap gap-4">
-            <Link
-              to="/"
-              className="w-[150px] py-2 px-4 rounded-lg cursor-pointer bg-white text-primary border hover:brightness-75 transition"
-            >
-              سجل الان معنا
-            </Link>
-            <Link
-              to="/blog"
-              className="w-[150px] py-2 px-4 rounded-lg cursor-pointer bg-primary text-white border hover:brightness-75 transition"
-            >
-              المدونة
-            </Link>
-          </div>
-        </div>
-      </div>
+          <motion.div
+            variants={fadeUp}
+            className="flex items-center justify-center flex-wrap gap-4 mt-4"
+          >
+            <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/"
+                className="py-2 px-4 rounded-lg bg-white text-primary border transition"
+              >
+                سجل الان معنا
+              </Link>
+            </motion.div>
+
+            <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/blog"
+                className="py-2 px-4 rounded-lg bg-primary text-white border transition"
+              >
+                المدونة
+              </Link>
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

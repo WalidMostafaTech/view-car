@@ -1,5 +1,24 @@
 import logo from "../../../assets/images/logo/logo-white.png";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
 
 const Footer = () => {
   const quickLinks = [
@@ -17,11 +36,28 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-primary">
-      <div className="container text-white grid grid-cols-1 lg:grid-cols-7 gap-8 lg:gap-16 py-8 lg:py-16">
+    <motion.footer
+      className="bg-primary"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={fadeUp}
+    >
+      <motion.div
+        className="container text-white grid grid-cols-1 lg:grid-cols-7 gap-8 lg:gap-16 py-8 lg:py-16"
+        variants={containerVariants}
+      >
         {/* Logo & Description */}
-        <div className="space-y-3 lg:col-span-3">
-          <img src={logo} alt="logo" className="w-40" />
+        <motion.div className="space-y-3 lg:col-span-3" variants={fadeUp}>
+          <motion.img
+            src={logo}
+            alt="logo"
+            className="w-40"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          />
 
           <h2 className="text-3xl font-bold">فيو كار</h2>
 
@@ -31,45 +67,45 @@ const Footer = () => {
             نظام احترافي متكامل يساعدك على مراقبة أسطولك من المركبات وإدارته
             بكفاءة عالية، مع تتبع مباشر وتقارير تفصيلية
           </p>
-        </div>
+        </motion.div>
 
-        {/* Quick Links */}
-        <div className="lg:col-span-2">
+        {/* Platform Links */}
+        <motion.div className="lg:col-span-2" variants={fadeUp}>
           <h4 className="font-bold mb-2 lg:mb-4 text-lg">المنصة</h4>
 
           <ul className="space-y-1">
             {quickLinks.map((link) => (
-              <li key={link.id}>
+              <motion.li key={link.id}>
                 <Link
                   to={link.href}
-                  className="hover:underline transition text-sm"
+                  className="hover:underline transition text-sm inline-block"
                 >
                   {link.name}
                 </Link>
-              </li>
+              </motion.li>
             ))}
           </ul>
-        </div>
+        </motion.div>
 
-        {/* Quick Links */}
-        <div className="lg:col-span-2">
+        {/* Privacy Links */}
+        <motion.div className="lg:col-span-2" variants={fadeUp}>
           <h4 className="font-bold mb-2 lg:mb-4 text-lg">الخصوصية</h4>
 
           <ul className="space-y-1">
             {privacyLinks.map((link) => (
-              <li key={link.id}>
+              <motion.li key={link.id}>
                 <Link
                   to={link.href}
-                  className="hover:underline transition text-sm"
+                  className="hover:underline transition text-sm inline-block"
                 >
                   {link.name}
                 </Link>
-              </li>
+              </motion.li>
             ))}
           </ul>
-        </div>
-      </div>
-    </footer>
+        </motion.div>
+      </motion.div>
+    </motion.footer>
   );
 };
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { HiOutlineMail } from "react-icons/hi";
+import { FiPhone } from "react-icons/fi";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { sendContact } from "../../api/mainServices";
@@ -9,7 +10,34 @@ import { useSelector } from "react-redux";
 import image from "../../assets/images/image.png";
 import SectionTitle from "../common/SectionTitle";
 import { Link } from "react-router-dom";
-import { FiPhone } from "react-icons/fi";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const slideFromRight = {
+  hidden: { opacity: 0, x: 60 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.7, ease: "easeOut" },
+  },
+};
 
 const ContactUsSection = () => {
   const { t } = useTranslation();
@@ -121,8 +149,12 @@ const ContactUsSection = () => {
   };
 
   return (
-    <section
+    <motion.section
       id="Contact"
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
       className="sectionPadding container xl:max-w-7xl mx-auto space-y-4 lg:space-x-8"
     >
       <SectionTitle
@@ -132,9 +164,15 @@ const ContactUsSection = () => {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <form onSubmit={handleSubmit} className="space-y-4 content-center">
-          {/* Name */}
-          <div>
+        <motion.form
+          onSubmit={handleSubmit}
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="space-y-4 content-center"
+        >
+          <motion.div variants={fadeUp}>
             <label htmlFor="name" className="text-black inline-block mb-1">
               {t("ContactUsSection.labels.name")}
             </label>
@@ -154,10 +192,9 @@ const ContactUsSection = () => {
             {errors.name && (
               <p className="text-red-700 text-xs mt-2">{errors.name}</p>
             )}
-          </div>
+          </motion.div>
 
-          {/* Email */}
-          <div>
+          <motion.div variants={fadeUp}>
             <label htmlFor="email" className="text-black inline-block mb-1">
               {t("ContactUsSection.labels.email")}
             </label>
@@ -177,11 +214,10 @@ const ContactUsSection = () => {
             {errors.email && (
               <p className="text-red-700 text-xs mt-2">{errors.email}</p>
             )}
-          </div>
+          </motion.div>
 
-          {/* Phone */}
-          <div>
-            <label htmlFor="message" className="text-black inline-block mb-1">
+          <motion.div variants={fadeUp}>
+            <label className="text-black inline-block mb-1">
               {t("ContactUsSection.labels.phone")}
             </label>
             <div
@@ -214,10 +250,9 @@ const ContactUsSection = () => {
             {errors.phone && (
               <p className="text-red-700 text-xs mt-2">{errors.phone}</p>
             )}
-          </div>
+          </motion.div>
 
-          {/* Message */}
-          <div>
+          <motion.div variants={fadeUp}>
             <label htmlFor="message" className="text-black inline-block mb-1">
               {t("ContactUsSection.labels.message")}
             </label>
@@ -236,18 +271,21 @@ const ContactUsSection = () => {
             {errors.message && (
               <p className="text-red-700 text-xs mt-2">{errors.message}</p>
             )}
-          </div>
+          </motion.div>
 
-          {/* Submit */}
-          <button className="mainBtn w-full" disabled={isPending}>
-            {isPending
-              ? t("ContactUsSection.buttons.sending")
-              : t("ContactUsSection.buttons.send")}
-          </button>
+          <motion.div variants={fadeUp}>
+            <button className="mainBtn w-full" disabled={isPending}>
+              {isPending
+                ? t("ContactUsSection.buttons.sending")
+                : t("ContactUsSection.buttons.send")}
+            </button>
+          </motion.div>
 
-          {/* Feedback */}
           {feedback && (
-            <div
+            <motion.div
+              variants={fadeUp}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
               className={`p-3 rounded-lg text-sm text-center wrap-break-word ${
                 feedback.type === "success"
                   ? "bg-green-700/15 text-green-700 border border-green-700"
@@ -255,37 +293,47 @@ const ContactUsSection = () => {
               }`}
             >
               {feedback.message}
-            </div>
+            </motion.div>
           )}
-        </form>
+        </motion.form>
 
         <div className="space-y-4">
-          <div className="aspect-[3/2] hidden lg:block rounded-2xl overflow-hidden bg-white">
+          <motion.div
+            variants={slideFromRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="aspect-[3/2] hidden lg:block rounded-2xl overflow-hidden bg-white"
+          >
             <img src={image} alt="map" className="w-full h-full object-cover" />
-          </div>
+          </motion.div>
 
           <div className="flex flex-wrap items-center gap-6">
             {contactsList.map((item) => (
-              <Link
+              <motion.div
                 key={item.id}
-                to={item.link}
-                target="_blank"
-                className="flex items-start gap-2 bg-white"
+                transition={{ type: "spring", stiffness: 300 }}
               >
-                <div className="w-8 h-8 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center">
-                  {item.icon}
-                </div>
+                <Link
+                  to={item.link}
+                  target="_blank"
+                  className="flex items-start gap-2 bg-white"
+                >
+                  <div className="w-8 h-8 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center">
+                    {item.icon}
+                  </div>
 
-                <div className="space-y-3 leading-0">
-                  <p className="font-bold text-xs text-black">{item.title}</p>
-                  <span className="text-[12px]">{item.description}</span>
-                </div>
-              </Link>
+                  <div className="space-y-3 leading-0">
+                    <p className="font-bold text-xs text-black">{item.title}</p>
+                    <span className="text-[12px]">{item.description}</span>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

@@ -1,6 +1,11 @@
 import api from "./api";
 
-export const getHome = async () => {
-  const { data } = await api.get("/home");
+export const getFaqs = async () => {
+  const { data } = await api.get("/faqs");
+  return data?.data || [];
+};
+
+export const getFeatures = async () => {
+  const { data } = await api.get("/features");
   return data?.data || [];
 };
