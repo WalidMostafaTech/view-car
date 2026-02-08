@@ -1,19 +1,21 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
+const formatDate = (dateString) => {
+  return new Date(dateString).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+};
 
 const BlogCard = ({ item }) => {
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
+  const { t } = useTranslation();
 
   return (
     <motion.div
@@ -45,7 +47,7 @@ const BlogCard = ({ item }) => {
         to={`/blog/${item.id}`}
         className="w-[150px] py-2 px-4 rounded-lg bg-gray-300 text-primary text-center mt-auto hover:brightness-75 transition"
       >
-        اعرف المزيد
+        {t("showMore")}
       </Link>
     </motion.div>
   );

@@ -6,6 +6,7 @@ import { TbMenuDeep } from "react-icons/tb";
 import { Link } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const headerVariants = {
   hidden: { y: -80, opacity: 0 },
@@ -37,13 +38,15 @@ const staggerContainer = {
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const { t } = useTranslation();
+
   const links = [
-    { id: 1, name: "الرئيسية", href: "/" },
-    { id: 2, name: "من نحن", href: "/about-us" },
-    { id: 3, name: "مزايانا", href: "/#Features" },
-    { id: 4, name: "الاسئلة الشائعة", href: "/#Faqs" },
-    { id: 5, name: "سياسة الخصوصية", href: "/privacy" },
-    { id: 6, name: "اتصل بنا", href: "/#Contact" },
+    { id: 1, name: t("header.home"), href: "/" },
+    { id: 2, name: t("header.about"), href: "/about-us" },
+    { id: 3, name: t("header.features"), href: "/#Features" },
+    { id: 4, name: t("header.faqs"), href: "/#Faqs" },
+    { id: 5, name: t("header.privacy"), href: "/privacy" },
+    { id: 6, name: t("header.contact"), href: "/#Contact" },
   ];
 
   return (
@@ -103,7 +106,7 @@ const Header = () => {
                 target="_blank"
                 className="mainBtn"
               >
-                تسجيل الدخول
+                {t("login")}
               </Link>
             </motion.div>
           </motion.div>
@@ -115,6 +118,7 @@ const Header = () => {
         links={links}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
+        t={t}
       />
     </>
   );

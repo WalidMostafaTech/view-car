@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { getFeatures } from "../../../api/homeServices";
 import FeaturesSkeleton from "../../../components/Loading/SkeletonLoading/FeaturesSkeleton";
+import { useTranslation } from "react-i18next";
 
 const containerVariants = {
   hidden: {},
@@ -26,6 +27,8 @@ const cardVariants = {
 };
 
 const OurFeatures = () => {
+  const { t } = useTranslation();
+
   const {
     data: features,
     isLoading,
@@ -36,7 +39,6 @@ const OurFeatures = () => {
   });
 
   if (isLoading) return <FeaturesSkeleton />;
-
   if (isError || !features || features.length === 0) return null;
 
   return (
@@ -52,11 +54,9 @@ const OurFeatures = () => {
         viewport={{ once: true }}
       >
         <SectionTitle
-          title={"المميزات"}
-          subtitle={"منصة تتبع خاصة بك"}
-          description={
-            "كل ما تحتاجة لمساعدتك على بناء منصة تتبع خاصة بك ليست مجرد أدوات، إنها منصة متكاملة لإدارة الأسطول"
-          }
+          title={t("featuresPage.title")}
+          subtitle={t("featuresPage.subtitle")}
+          description={t("featuresPage.description")}
         />
       </motion.div>
 

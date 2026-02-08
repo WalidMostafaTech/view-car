@@ -2,6 +2,7 @@ import logo from "../../../assets/images/logo/logo-white.png";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 const containerVariants = {
   hidden: {},
@@ -23,19 +24,26 @@ const fadeUp = {
 
 const Footer = () => {
   const { setting } = useSelector((state) => state.setting);
+  const { t } = useTranslation();
 
+  // Quick Links
   const quickLinks = [
-    { id: 1, name: "الرئيسية", href: "/" },
-    { id: 2, name: "من نحن", href: "/about-us" },
-    { id: 3, name: "مزايانا", href: "/#Features" },
-    { id: 4, name: "الاسئلة الشائعة", href: "/#Faqs" },
-    { id: 6, name: "اتصل بنا", href: "/#Contact" },
+    { id: 1, name: t("footer.quickLinks.home"), href: "/" },
+    { id: 2, name: t("footer.quickLinks.about"), href: "/about-us" },
+    { id: 3, name: t("footer.quickLinks.features"), href: "/#Features" },
+    { id: 4, name: t("footer.quickLinks.faqs"), href: "/#Faqs" },
+    { id: 5, name: t("footer.quickLinks.contact"), href: "/#Contact" },
   ];
 
+  // Privacy Links
   const privacyLinks = [
-    { id: 1, name: "سياسة الخصوصية", href: "/privacy" },
-    { id: 2, name: "الشروط والاحكام", href: "/terms" },
-    { id: 3, name: "اتفاقية المستخدم", href: "/user-agreement" },
+    { id: 1, name: t("footer.privacyLinks.privacyPolicy"), href: "/privacy" },
+    { id: 2, name: t("footer.privacyLinks.terms"), href: "/terms" },
+    {
+      id: 3,
+      name: t("footer.privacyLinks.userAgreement"),
+      href: "/user-agreement",
+    },
   ];
 
   return (
@@ -61,11 +69,8 @@ const Footer = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           />
-
           <h2 className="text-3xl font-bold">{setting?.footer?.title}</h2>
-
           <h4 className="text-xl font-semibold">{setting?.footer?.subtitle}</h4>
-
           <p className="leading-relaxed text-sm">
             {setting?.footer?.paragraph}
           </p>
@@ -73,7 +78,9 @@ const Footer = () => {
 
         {/* Platform Links */}
         <motion.div className="lg:col-span-2" variants={fadeUp}>
-          <h4 className="font-bold mb-2 lg:mb-4 text-lg">المنصة</h4>
+          <h4 className="font-bold mb-2 lg:mb-4 text-lg">
+            {t("footer.platform")}
+          </h4>
 
           <ul className="space-y-1">
             {quickLinks.map((link) => (
@@ -91,7 +98,9 @@ const Footer = () => {
 
         {/* Privacy Links */}
         <motion.div className="lg:col-span-2" variants={fadeUp}>
-          <h4 className="font-bold mb-2 lg:mb-4 text-lg">الخصوصية</h4>
+          <h4 className="font-bold mb-2 lg:mb-4 text-lg">
+            {t("footer.privacy")}
+          </h4>
 
           <ul className="space-y-1">
             {privacyLinks.map((link) => (

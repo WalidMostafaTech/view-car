@@ -6,6 +6,7 @@ import { getHero } from "../../../api/homeServices";
 import { Link } from "react-router-dom";
 import { FaCarSide } from "react-icons/fa";
 import HeroSkeleton from "../../../components/Loading/SkeletonLoading/HeroSkeleton";
+import { useTranslation } from "react-i18next";
 
 const containerVariants = {
   hidden: {},
@@ -52,6 +53,8 @@ const floating = {
 };
 
 const Hero = () => {
+  const { t } = useTranslation();
+
   const {
     data: hero,
     isLoading,
@@ -127,8 +130,10 @@ const Hero = () => {
             </div>
 
             <div className="space-y-2 leading-0">
-              <p className="font-bold text-xs text-black">تتبع مباشر</p>
-              <span className="text-[10px]">كل ثانية</span>
+              <p className="font-bold text-xs text-black">
+                {t("heroPage.liveTracking")}
+              </p>
+              <span className="text-[10px]">{t("heroPage.everySecond")}</span>
             </div>
           </motion.div>
 
@@ -148,8 +153,10 @@ const Hero = () => {
             </div>
 
             <div className="space-y-2 leading-0">
-              <p className="font-bold text-xs text-black">4452 مركبة</p>
-              <span className="text-[10px]">متصلة الان</span>
+              <p className="font-bold text-xs text-black">
+                {t("heroPage.vehiclesConnected")}
+              </p>
+              <span className="text-[10px]">{t("heroPage.connectedNow")}</span>
             </div>
           </motion.div>
         </div>

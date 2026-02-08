@@ -1,12 +1,8 @@
 {
-  "more": "More",
-  "loading": "Loading",
-  "noData": "No data to show",
-  "phone": "Phone",
-  "whatsapp": "WhatsApp",
-  "shareBlog": "Share Blog",
-  "dateBlog": "Publish Date",
-  "linkCopied": "Link Copied",
+  "showMore": "Show More",
+  "noData": "No Data Found",
+  "loading": "Loading...",
+  "login": "Login",
 
   "ContactUsSection": {
     "title": "Contact",
@@ -44,6 +40,54 @@
       "success": "Your message has been sent successfully. We will contact you soon.",
       "error": "An error occurred while sending. Please try again."
     }
+  },
+
+  "footer": {
+    "title": "Footer Title Here",
+    "subtitle": "Footer Subtitle Here",
+    "paragraph": "Footer paragraph or description goes here",
+    "platform": "Platform",
+    "privacy": "Privacy",
+    "quickLinks": {
+      "home": "Home",
+      "about": "About Us",
+      "features": "Features",
+      "faqs": "FAQs",
+      "contact": "Contact Us"
+    },
+    "privacyLinks": {
+      "privacyPolicy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "userAgreement": "User Agreement"
+    }
+  },
+
+  "header": {
+    "home": "Home",
+    "about": "About Us",
+    "features": "Features",
+    "faqs": "FAQs",
+    "privacy": "Privacy Policy",
+    "contact": "Contact Us"
+  },
+
+  "faqsPage": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know",
+    "description": "Clear answers to the most common questions to help you use the platform efficiently"
+  },
+
+  "heroPage": {
+    "liveTracking": "Live Tracking",
+    "everySecond": "Every Second",
+    "vehiclesConnected": "4452 Vehicles",
+    "connectedNow": "Connected Now"
+  },
+
+  "featuresPage": {
+    "title": "Features",
+    "subtitle": "Your Own Tracking Platform",
+    "description": "Everything you need to help you build your own tracking platform. Not just tools, it's a full platform for fleet management"
   },
 
   "NotFound": {

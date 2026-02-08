@@ -3,22 +3,11 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { FaCar } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSelector } from "react-redux";
 
 const overlayVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
-};
-
-const sidebarVariants = {
-  hidden: { x: "100%" },
-  visible: {
-    x: 0,
-    transition: { type: "spring", stiffness: 300, damping: 30 },
-  },
-  exit: {
-    x: "100%",
-    transition: { type: "spring", stiffness: 300, damping: 30 },
-  },
 };
 
 const linkVariants = {
@@ -26,8 +15,23 @@ const linkVariants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.3 } },
 };
 
-const MobileNav = ({ links, isOpen, onClose }) => {
+const MobileNav = ({ links, isOpen, onClose, t }) => {
   const location = useLocation();
+  const { lang } = useSelector((state) => state.language); // 'en' أو 'ar'
+
+  const isRTL = lang === "ar"; // true لو اللغة عربية
+
+  const sidebarVariants = {
+    hidden: { x: isRTL ? "-100%" : "100%" }, // يظهر من اليمين إذا RTL ومن اليسار إذا LTR
+    visible: {
+      x: 0,
+      transition: { type: "spring", stiffness: 300, damping: 30 },
+    },
+    exit: {
+      x: isRTL ? "-100%" : "100%",
+      transition: { type: "spring", stiffness: 300, damping: 30 },
+    },
+  };
 
   return (
     <AnimatePresence>
@@ -45,7 +49,7 @@ const MobileNav = ({ links, isOpen, onClose }) => {
 
           {/* Sidebar */}
           <motion.aside
-            className="fixed top-0 h-full w-64 bg-background z-[9999]"
+            className={`fixed top-0 h-full w-64 bg-background z-[9999] ${isRTL ? "left-0" : "right-0"}`}
             initial="hidden"
             animate="visible"
             exit="exit"
@@ -118,7 +122,7 @@ const MobileNav = ({ links, isOpen, onClose }) => {
                   target="_blank"
                   className="mainBtn"
                 >
-                  تسجيل الدخول
+                  {t("login")}
                 </Link>
               </motion.div>
             </motion.div>

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { getFaqs } from "../../../api/homeServices";
 import { useQuery } from "@tanstack/react-query";
 import FAQSkeleton from "../../../components/Loading/SkeletonLoading/FAQSkeleton";
+import { useTranslation } from "react-i18next";
 
 const containerVariants = {
   hidden: {},
@@ -30,6 +31,8 @@ const FAQS = () => {
   const toggle = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
+
+  const { t } = useTranslation();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["faqs"],
@@ -70,11 +73,9 @@ const FAQS = () => {
             viewport={{ once: true }}
           >
             <SectionTitle
-              title={"الأسئلة الشائعة"}
-              subtitle={"كل ما تحتاج معرفته"}
-              description={
-                "إجابات واضحة على أكثر الأسئلة شيوعًا لمساعدتك على استخدام المنصة بكفاءة"
-              }
+              title={t("faqsPage.title")}
+              subtitle={t("faqsPage.subtitle")}
+              description={t("faqsPage.description")}
             />
           </motion.div>
 
