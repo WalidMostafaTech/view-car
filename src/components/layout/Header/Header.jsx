@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
 const headerVariants = {
   hidden: { y: -80, opacity: 0 },
@@ -37,6 +38,9 @@ const staggerContainer = {
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { setting } = useSelector((state) => state.setting);
+
+  const loginLink = setting?.login_url;
 
   const { t } = useTranslation();
 
@@ -102,7 +106,7 @@ const Header = () => {
             >
               <Link
                 onClick={() => setIsOpen(false)}
-                to="/"
+                to={loginLink}
                 target="_blank"
                 className="mainBtn"
               >
@@ -118,6 +122,7 @@ const Header = () => {
         links={links}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
+        loginLink={loginLink}
         t={t}
       />
     </>

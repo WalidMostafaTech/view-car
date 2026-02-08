@@ -15,7 +15,7 @@ const linkVariants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.3 } },
 };
 
-const MobileNav = ({ links, isOpen, onClose, t }) => {
+const MobileNav = ({ links, isOpen, onClose, loginLink, t }) => {
   const location = useLocation();
   const { lang } = useSelector((state) => state.language); // 'en' أو 'ar'
 
@@ -118,7 +118,7 @@ const MobileNav = ({ links, isOpen, onClose, t }) => {
               >
                 <Link
                   onClick={onClose}
-                  to="/"
+                  to={loginLink}
                   target="_blank"
                   className="mainBtn"
                 >
