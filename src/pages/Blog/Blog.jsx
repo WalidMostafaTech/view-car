@@ -1,53 +1,53 @@
 import BlogCard from "../../components/cards/BlogCard";
 import EmptyData from "../../components/commonSections/EmptyData";
 import PageHeader from "../../components/common/PageHeader";
-import image from "../../assets/images/image.png";
+import { useQuery } from "@tanstack/react-query";
+import { getBlogs } from "../../api/blogServices";
+import BlogSkeleton from "../../components/Loading/SkeletonLoading/BlogSkeleton";
+import { motion } from "framer-motion";
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
 
 const Blog = () => {
-  const blogs = [
-    {
-      id: 1,
-      image: image,
-      title: "تتبع علي الطريق",
-      description:
-        "نلتزم بخدمة ما بعد البيع والمتابعة المستمرة لضمان استقرار الأنظمة وسهولة استخدامها دون ",
-      date: "2023-01-01",
-    },
-    {
-      id: 2,
-      image: image,
-      title: "تتبع علي الطريق",
-      description:
-        "نلتزم بخدمة ما بعد البيع والمتابعة المستمرة لضمان استقرار الأنظمة وسهولة استخدامها دون ",
-      date: "2023-01-01",
-    },
-    {
-      id: 3,
-      image: image,
-      title: "تتبع علي الطريق",
-      description:
-        "نلتزم بخدمة ما بعد البيع والمتابعة المستمرة لضمان استقرار الأنظمة وسهولة استخدامها دون ",
-      date: "2023-01-01",
-    },
-  ];
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["blogs"],
+    queryFn: getBlogs,
+  });
+
+  const blogs = data?.data || [];
+  const title = data?.page_title || "";
+  const subtitle = data?.page_subtitle || "";
+
+  // Skeleton Loader أثناء التحميل
+  if (isLoading) return <BlogSkeleton />;
+
+  // حالة الخطاء
+  if (isError || !data) return null;
 
   return (
     <article>
-      <PageHeader
-        title={"المدونة"}
-        description={
-          "فيو كار لتأجير السيارات والتتبع هي شريكك الموثوق لتجربة تنقل أكثر أمانًا وذكاءً واحترافية. نجمع بين خدمات تأجير السيارات عالية الجودة وحلول التتبع والمراقبة الذكية لنقدم لعملائنا مستوى متقدمًا من التحكم، الأمان، والكفاءة في إدارة المركبات"
-        }
-      />
+      <PageHeader title={title} description={subtitle} />
 
-      {blogs.length > 0 ? (
-        <section className="sectionPadding container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {blogs.length === 0 ? (
+        <EmptyData />
+      ) : (
+        <motion.section
+          className="sectionPadding container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {blogs.map((item) => (
             <BlogCard key={item.id} item={item} />
           ))}
-        </section>
-      ) : (
-        <EmptyData />
+        </motion.section>
       )}
     </article>
   );

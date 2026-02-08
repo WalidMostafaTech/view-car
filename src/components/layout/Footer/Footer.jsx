@@ -1,6 +1,7 @@
 import logo from "../../../assets/images/logo/logo-white.png";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useSelector } from "react-redux";
 
 const containerVariants = {
   hidden: {},
@@ -21,6 +22,8 @@ const fadeUp = {
 };
 
 const Footer = () => {
+  const { setting } = useSelector((state) => state.setting);
+
   const quickLinks = [
     { id: 1, name: "الرئيسية", href: "/" },
     { id: 2, name: "من نحن", href: "/about-us" },
@@ -59,13 +62,12 @@ const Footer = () => {
             viewport={{ once: true }}
           />
 
-          <h2 className="text-3xl font-bold">فيو كار</h2>
+          <h2 className="text-3xl font-bold">{setting?.footer?.title}</h2>
 
-          <h4 className="text-xl font-semibold">منصتك لإدارة وتتبع المركبات</h4>
+          <h4 className="text-xl font-semibold">{setting?.footer?.subtitle}</h4>
 
           <p className="leading-relaxed text-sm">
-            نظام احترافي متكامل يساعدك على مراقبة أسطولك من المركبات وإدارته
-            بكفاءة عالية، مع تتبع مباشر وتقارير تفصيلية
+            {setting?.footer?.paragraph}
           </p>
         </motion.div>
 

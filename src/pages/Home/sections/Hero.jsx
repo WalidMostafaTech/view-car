@@ -1,6 +1,11 @@
 import image from "../../../assets/images/map-img.png";
 import { IoLocationOutline } from "react-icons/io5";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
+import { getHero } from "../../../api/homeServices";
+import { Link } from "react-router-dom";
+import { FaCarSide } from "react-icons/fa";
+import HeroSkeleton from "../../../components/Loading/SkeletonLoading/HeroSkeleton";
 
 const containerVariants = {
   hidden: {},
@@ -47,6 +52,18 @@ const floating = {
 };
 
 const Hero = () => {
+  const {
+    data: hero,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["hero"],
+    queryFn: getHero,
+  });
+
+  if (isLoading) return <HeroSkeleton />; // يظهر الـ Skeleton أثناء التحميل
+  if (isError || !hero) return null;
+
   return (
     <section className="bg-primary-light overflow-hidden">
       <div className="container lg:max-w-5xl mx-auto sectionPadding">
@@ -61,29 +78,28 @@ const Hero = () => {
             variants={fadeUp}
             className="text-4xl font-bold text-primary"
           >
-            فيو كار
+            {hero?.subtitle}
           </motion.h2>
 
           <motion.h3
             variants={fadeUp}
             className="text-3xl font-semibold text-black"
           >
-            منصتك لإدارة وتتبع المركبات
+            {hero?.title}
           </motion.h3>
 
-          <motion.p variants={fadeUp}>
-            نظام احترافي متكامل يساعدك على مراقبة أسطولك من المركبات وإدارته
-            بكفاءة عالية، مع تتبع مباشر وتقارير تفصيلية
-          </motion.p>
+          <motion.p variants={fadeUp}>{hero?.text}</motion.p>
 
-          <motion.button
-            variants={fadeUp}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="mainBtn"
-          >
-            سجل الان معنا
-          </motion.button>
+          <Link to={hero?.btn1?.url}>
+            <motion.button
+              variants={fadeUp}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="mainBtn"
+            >
+              {hero?.btn1?.text}
+            </motion.button>
+          </Link>
         </motion.div>
 
         {/* Image Section */}
@@ -128,12 +144,12 @@ const Hero = () => {
             className="absolute -bottom-4 -start-2 xl:-bottom-8 xl:-start-28 flex items-start gap-2 bg-white rounded-xl p-2 w-[150px] shadow-md"
           >
             <div className="w-8 h-8 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center">
-              <IoLocationOutline />
+              <FaCarSide />
             </div>
 
             <div className="space-y-2 leading-0">
-              <p className="font-bold text-xs text-black">تتبع مباشر</p>
-              <span className="text-[10px]">كل ثانية</span>
+              <p className="font-bold text-xs text-black">4452 مركبة</p>
+              <span className="text-[10px]">متصلة الان</span>
             </div>
           </motion.div>
         </div>

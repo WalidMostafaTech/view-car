@@ -1,10 +1,10 @@
 import { useState } from "react";
-import image from "../../../assets/images/image.png";
 import SectionTitle from "../../../components/common/SectionTitle";
 import { FiMinus } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { getFaqs } from "../../../api/homeServices";
 import { useQuery } from "@tanstack/react-query";
+import FAQSkeleton from "../../../components/Loading/SkeletonLoading/FAQSkeleton";
 
 const containerVariants = {
   hidden: {},
@@ -36,32 +36,11 @@ const FAQS = () => {
     queryFn: getFaqs,
   });
 
-  const faqs = [
-    {
-      id: 1,
-      question: "كيف يمكنني البدء في استخدام منصة فيو كار ؟",
-      answer:
-        "يمكنك إنشاء حساب جديد، إضافة مركباتك، ثم البدء في التتبع المباشر من لوحة التحكم.",
-    },
-    {
-      id: 2,
-      question: "هل المنصة تدعم جميع أنواع الأجهزة ؟",
-      answer:
-        "نعم، المنصة تعمل على جميع الأجهزة سواء كمبيوتر أو موبايل أو تابلت.",
-    },
-    {
-      id: 3,
-      question: "هل يوجد تقارير تفصيلية ؟",
-      answer:
-        "يمكنك استخراج تقارير مفصلة عن كل مركبة تشمل المسارات والسرعة وسجل التحركات.",
-    },
-    {
-      id: 4,
-      question: "هل يمكن إدارة أكثر من مركبة ؟",
-      answer:
-        "يمكنك إدارة أسطول كامل من المركبات ومتابعتهم في نفس الوقت بسهولة.",
-    },
-  ];
+  const faqs = data?.data || [];
+  const image = data?.faq_default_image_url || "";
+
+  if (isLoading) return <FAQSkeleton />;
+  if (isError || !data || faqs.length === 0) return null;
 
   return (
     <section id="Faqs" className="sectionPadding bg-gray-100 overflow-hidden">
@@ -107,7 +86,7 @@ const FAQS = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="space-y-3"
           >
-            {faqs.map((item, index) => (
+            {faqs?.map((item, index) => (
               <motion.div
                 key={item.id}
                 variants={itemVariants}
@@ -146,7 +125,10 @@ const FAQS = () => {
                       transition={{ duration: 0.3 }}
                       className="px-4 text-sm leading-relaxed overflow-hidden bg-white"
                     >
-                      <div className="py-3">{item.answer}</div>
+                      <div
+                        className="py-3 html_content"
+                        dangerouslySetInnerHTML={{ __html: item.answer }}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>

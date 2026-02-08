@@ -1,8 +1,8 @@
-import { TbLogin } from "react-icons/tb";
 import SectionTitle from "../../../components/common/SectionTitle";
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { getFeatures } from "../../../api/homeServices";
+import FeaturesSkeleton from "../../../components/Loading/SkeletonLoading/FeaturesSkeleton";
 
 const containerVariants = {
   hidden: {},
@@ -26,49 +26,18 @@ const cardVariants = {
 };
 
 const OurFeatures = () => {
-  const { data, isLoading, isError } = useQuery({
+  const {
+    data: features,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ["features"],
     queryFn: getFeatures,
   });
 
-  const list = [
-    {
-      id: 1,
-      title: "يدعم جميع الأجهزة",
-      description: "يمكنك متابعة وتتبع مركباتك من أي جهاز بسهولة وبدون مشاكل",
-      icon: <TbLogin />,
-    },
-    {
-      id: 2,
-      title: "يدعم جميع الأجهزة",
-      description: "يمكنك متابعة وتتبع مركباتك من أي جهاز بسهولة وبدون مشاكل",
-      icon: <TbLogin />,
-    },
-    {
-      id: 3,
-      title: "يدعم جميع الأجهزة",
-      description: "يمكنك متابعة وتتبع مركباتك من أي جهاز بسهولة وبدون مشاكل",
-      icon: <TbLogin />,
-    },
-    {
-      id: 4,
-      title: "يدعم جميع الأجهزة",
-      description: "يمكنك متابعة وتتبع مركباتك من أي جهاز بسهولة وبدون مشاكل",
-      icon: <TbLogin />,
-    },
-    {
-      id: 5,
-      title: "يدعم جميع الأجهزة",
-      description: "يمكنك متابعة وتتبع مركباتك من أي جهاز بسهولة وبدون مشاكل",
-      icon: <TbLogin />,
-    },
-    {
-      id: 6,
-      title: "يدعم جميع الأجهزة",
-      description: "يمكنك متابعة وتتبع مركباتك من أي جهاز بسهولة وبدون مشاكل",
-      icon: <TbLogin />,
-    },
-  ];
+  if (isLoading) return <FeaturesSkeleton />;
+
+  if (isError || !features || features.length === 0) return null;
 
   return (
     <section
@@ -99,7 +68,7 @@ const OurFeatures = () => {
         viewport={{ once: true, amount: 0.2 }}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
       >
-        {list.map((item) => (
+        {features?.map((item) => (
           <motion.div
             key={item.id}
             variants={cardVariants}
@@ -111,14 +80,21 @@ const OurFeatures = () => {
           >
             <motion.div
               whileHover={{ rotate: 10, scale: 1.1 }}
-              className="w-8 h-8 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center"
+              className="w-8 h-8 p-1 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center"
             >
-              {item.icon}
+              <img
+                src={item.icon_url}
+                alt={item.title}
+                className="w-full h-full object-contain"
+              />
             </motion.div>
 
             <h3 className="text-xl font-bold text-black">{item.title}</h3>
 
-            <p className="text-sm">{item.description}</p>
+            <div
+              className="html_content"
+              dangerouslySetInnerHTML={{ __html: item.description }}
+            />
           </motion.div>
         ))}
       </motion.div>

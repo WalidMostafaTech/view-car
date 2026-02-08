@@ -8,7 +8,7 @@ const Skeleton = ({
     <div
       className={`
         animate-pulse
-        bg-gray-300/40
+        bg-gray-400/40
         ${width}
         ${height}
         ${rounded}

@@ -1,45 +1,49 @@
-import ListSection from "../../components/common/ListSection";
-import TitleAndDescription from "../../components/common/TitleAndDescription";
 import PageHeader from "../../components/common/PageHeader";
+import { useQuery } from "@tanstack/react-query";
+import { getPages } from "../../api/pagesServices";
+import PagesSkeleton from "../../components/Loading/SkeletonLoading/PagesSkeleton";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut", delay: 0.3 },
+  },
+};
 
 const Privacy = () => {
-  const list = [
-    {
-      id: 1,
-      content:
-        "نوفر أسطولًا متنوعًا من السيارات الحديثة التي تخضع لصيانة دورية وفحوصات دقيقة لضمان الجاهزية الكاملة والأداء المثالي في جميع الأوقات، مع تجهيزات تلائم الاستخدامات الشخصية والتجارية على حد سواء.",
-    },
-    {
-      id: 2,
-      content:
-        "نوفر أسطولًا متنوعًا من السيارات الحديثة التي تخضع لصيانة دورية وفحوصات دقيقة لضمان الجاهزية الكاملة والأداء المثالي في جميع الأوقات، مع تجهيزات تلائم الاستخدامات الشخصية والتجارية على حد سواء.",
-    },
-    {
-      id: 3,
-      content:
-        "نوفر أسطولًا متنوعًا من السيارات الحديثة التي تخضع لصيانة دورية وفحوصات دقيقة لضمان الجاهزية الكاملة والأداء المثالي في جميع الأوقات، مع تجهيزات تلائم الاستخدامات الشخصية والتجارية على حد سواء.",
-    },
-  ];
+  const {
+    data: page,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["pages" + "privacy_policy"],
+    queryFn: () => getPages("privacy_policy"),
+  });
+
+  // Skeleton Loader أثناء التحميل
+  if (isLoading) return <PagesSkeleton />;
+
+  // حالة الخطاء
+  if (isError || !page) return null;
 
   return (
     <article>
-      <PageHeader
-        title={"سياسة الخصوصية"}
-        description={
-          "فيو كار لتأجير السيارات والتتبع هي شريكك الموثوق لتجربة تنقل أكثر أمانًا وذكاءً واحترافية. نجمع بين خدمات تأجير السيارات عالية الجودة وحلول التتبع والمراقبة الذكية لنقدم لعملائنا مستوى متقدمًا من التحكم، الأمان، والكفاءة في إدارة المركبات"
-        }
-      />
+      <PageHeader title={page?.title} description={page?.subtitle} />
 
-      <div className="container sectionPadding space-y-8">
-        <TitleAndDescription
-          title={"نقاط سياسة الخصوصية"}
-          description={
-            "فيو كار لتأجير السيارات والتتبع هي شريكك الموثوق لتجربة تنقل أكثر أمانًا وذكاءً واحترافية. نجمع بين خدمات تأجير السيارات عالية الجودة وحلول التتبع والمراقبة الذكية لنقدم لعملائنا مستوى متقدمًا من التحكم، الأمان، والكفاءة في إدارة المركبات، سواء للأفراد أو للشركات. نضع التكنولوجيا الحديثة في صميم خدماتنا لنضمن لك تجربة سلسة، موثوقة، ومبنية على أعلى معايير الجودة والاعتمادية"
-          }
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        animate="visible"
+        className="container sectionPadding space-y-8"
+      >
+        <div
+          className="html_content"
+          dangerouslySetInnerHTML={{ __html: page?.content }}
         />
-
-        <ListSection list={list} />
-      </div>
+      </motion.div>
     </article>
   );
 };

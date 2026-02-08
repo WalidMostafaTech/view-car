@@ -1,8 +1,25 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 const BlogCard = ({ item }) => {
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
+
   return (
-    <div className="flex flex-col gap-2 p-2 border border-border rounded-xl">
+    <motion.div
+      variants={itemVariants}
+      className="flex flex-col gap-2 p-2 border border-border rounded-xl"
+    >
       <div className="w-full aspect-square overflow-hidden rounded-lg">
         <img
           src={item.image}
@@ -16,12 +33,12 @@ const BlogCard = ({ item }) => {
           {item.title}
         </h3>
 
-        <p className="text-sm mt-1">{item.date}</p>
+        <p className="text-sm mt-1">{formatDate(item.created_at)}</p>
       </div>
 
       <div
-        className="line-clamp-2 text-sm"
-        dangerouslySetInnerHTML={{ __html: item.description }}
+        className="html_content"
+        dangerouslySetInnerHTML={{ __html: item.short_description }}
       />
 
       <Link
@@ -30,7 +47,7 @@ const BlogCard = ({ item }) => {
       >
         اعرف المزيد
       </Link>
-    </div>
+    </motion.div>
   );
 };
 

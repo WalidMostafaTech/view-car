@@ -1,69 +1,105 @@
-import TitleAndDescription from "../../components/common/TitleAndDescription";
 import PageHeader from "../../components/common/PageHeader";
-import image from "../../assets/images/image.png";
-import ListSection from "../../components/common/ListSection";
+import { useQuery } from "@tanstack/react-query";
+import { getBlogDetails } from "../../api/blogServices";
+import { useParams } from "react-router-dom";
+import BlogDetailsSkeleton from "../../components/Loading/SkeletonLoading/BlogDetailsSkeleton";
+import { motion } from "framer-motion";
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 const BlogDetails = () => {
-  const list = [
-    {
-      id: 1,
-      content:
-        "نوفر أسطولًا متنوعًا من السيارات الحديثة التي تخضع لصيانة دورية وفحوصات دقيقة لضمان الجاهزية الكاملة والأداء المثالي في جميع الأوقات، مع تجهيزات تلائم الاستخدامات الشخصية والتجارية على حد سواء.",
-    },
-    {
-      id: 2,
-      content:
-        "نوفر أسطولًا متنوعًا من السيارات الحديثة التي تخضع لصيانة دورية وفحوصات دقيقة لضمان الجاهزية الكاملة والأداء المثالي في جميع الأوقات، مع تجهيزات تلائم الاستخدامات الشخصية والتجارية على حد سواء.",
-    },
-    {
-      id: 3,
-      content:
-        "نوفر أسطولًا متنوعًا من السيارات الحديثة التي تخضع لصيانة دورية وفحوصات دقيقة لضمان الجاهزية الكاملة والأداء المثالي في جميع الأوقات، مع تجهيزات تلائم الاستخدامات الشخصية والتجارية على حد سواء.",
-    },
-  ];
+  const { id } = useParams();
+
+  const {
+    data: blogsDetails,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["blogsDetails" + id],
+    queryFn: () => getBlogDetails(id),
+  });
+
+  // Skeleton Loader أثناء التحميل
+  if (isLoading) return <BlogDetailsSkeleton />;
+
+  // حالة الخطأ
+  if (isError || !blogsDetails) return null;
 
   return (
     <article>
-      <PageHeader
-        title={"المدونة"}
-        description={
-          "فيو كار لتأجير السيارات والتتبع هي شريكك الموثوق لتجربة تنقل أكثر أمانًا وذكاءً واحترافية. نجمع بين خدمات تأجير السيارات عالية الجودة وحلول التتبع والمراقبة الذكية لنقدم لعملائنا مستوى متقدمًا من التحكم، الأمان، والكفاءة في إدارة المركبات"
-        }
-      />
+      {/* PageHeader مع أنيميشن */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
+        <PageHeader
+          title={blogsDetails?.title}
+          description={blogsDetails?.short_description}
+        />
+      </motion.div>
 
-      <section className="sectionPadding container space-y-8 lg:space-y-16">
+      <motion.section
+        className="sectionPadding container space-y-8 lg:space-y-16"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="order-2 lg:order-1">
-            <TitleAndDescription
-              title={"تتبع علي الطريق"}
-              description={
-                "فيو كار لتأجير السيارات والتتبع هي شريكك الموثوق لتجربة تنقل أكثر أمانًا وذكاءً واحترافية. نجمع"
-              }
-            />
-            <p className="mt-4">
-              نقدم حلول تأجير مرنة تشمل الإيجار اليومي والشهري وطويل المدى،
-              بإجراءات تعاقد سهلة وسريعة تضمن توفير الوقت والجهد وتمنح العملاء
-              تجربة مريحة ومنظمة دون تعقيدات. نوفر أنظمة تتبع ذكية ومتطورة تتيح
-              معرفة موقع المركبة لحظيًا بدقة عالية، مع إمكانية متابعة الحركة
-              بشكل مستمر والحصول على بيانات واضحة في أي وقت. نعتمد على أجهزة
-              تتبع عالية الجودة مدعومة بحساسات وتقنيات حديثة تعزز مستوى الأمان
-              وتوفر تحكمًا كاملًا بالمركبات ومراقبة دقيقة لسلوك القيادة. نتيح
-              تقارير تفصيلية وبيانات واضحة تساعد الشركات والأفراد على تحسين
-              إدارة المركبات واتخاذ قرارات دقيقة مبنية على معلومات موثوقة. نساعد
-              على خفض التكاليف التشغيلية من خلال متابعة استهلاك الوقود وتحليل
-              سلوك القيادة وتقليل الاستخدام غير الفعال للمركبات. نوفر وسائل
-              حماية إضافية مثل الكاميرات وأنظمة المراقبة التي تساهم في رفع مستوى
-              الأمان وتقليل المخاطر
-            </p>
-          </div>
+          {/* المحتوى */}
+          <motion.div className="order-2 lg:order-1" variants={fadeUp}>
+            <motion.h2
+              className="text-2xl lg:text-3xl font-bold capitalize text-primary"
+              variants={fadeUp}
+            >
+              {blogsDetails?.title}
+            </motion.h2>
 
-          <div className="w-full aspect-video overflow-hidden rounded-xl order-1 lg:order-2">
-            <img src={image} alt="" className="w-full h-full object-cover" />
-          </div>
+            <motion.div
+              className="mt-4 html_content"
+              dangerouslySetInnerHTML={{ __html: blogsDetails?.content }}
+              variants={fadeUp}
+            />
+          </motion.div>
+
+          {/* الصورة */}
+          <motion.div
+            className="w-full aspect-video overflow-hidden rounded-xl order-1 lg:order-2"
+            variants={fadeUp}
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <img
+              src={blogsDetails?.image}
+              alt={blogsDetails?.title}
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
         </div>
 
-        <ListSection list={list} />
-      </section>
+        {/* المحتوى الثاني */}
+        <motion.div
+          className="html_content"
+          dangerouslySetInnerHTML={{ __html: blogsDetails?.content2 }}
+          variants={fadeUp}
+        />
+      </motion.section>
     </article>
   );
 };

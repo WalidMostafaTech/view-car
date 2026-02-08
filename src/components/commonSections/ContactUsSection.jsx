@@ -47,16 +47,16 @@ const ContactUsSection = () => {
     {
       id: 1,
       title: t("ContactUsSection.contacts.email"),
-      description: setting?.contact?.email,
+      description: setting?.email,
       icon: <HiOutlineMail />,
-      link: `mailto:${setting?.contact?.email || ""}`.replace(/\s/g, ""),
+      link: `mailto:${setting?.email || ""}`.replace(/\s/g, ""),
     },
     {
       id: 2,
       title: t("ContactUsSection.contacts.phone"),
-      description: setting?.contact?.phone,
+      description: setting?.phone,
       icon: <FiPhone />,
-      link: `tel:${(setting?.contact?.phone || "").replace(/\s/g, "")}`.replace(
+      link: `tel:${(setting?.phone || "").replace(/\s/g, "")}`.replace(
         /\s/g,
         "",
       ),
