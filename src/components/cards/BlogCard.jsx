@@ -24,6 +24,7 @@ const BlogCard = ({ item }) => {
     >
       <div className="w-full aspect-square overflow-hidden rounded-lg">
         <img
+          loading="lazy"
           src={item.image}
           alt={item.title}
           className="w-full h-full object-cover"

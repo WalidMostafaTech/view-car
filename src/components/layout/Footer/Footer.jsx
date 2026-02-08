@@ -61,6 +61,7 @@ const Footer = () => {
         {/* Logo & Description */}
         <motion.div className="space-y-3 lg:col-span-3" variants={fadeUp}>
           <motion.img
+            loading="lazy"
             src={logo}
             alt="logo"
             className="w-40"

@@ -70,6 +70,7 @@ const Header = () => {
           <motion.div variants={fadeScale}>
             <Link to="/" className="flex items-center gap-3">
               <motion.img
+                loading="lazy"
                 src={logo}
                 alt="Logo"
                 className="w-28 lg:w-36"

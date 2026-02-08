@@ -305,7 +305,12 @@ const ContactUsSection = () => {
             viewport={{ once: true }}
             className="aspect-[3/2] hidden lg:block rounded-2xl overflow-hidden bg-white"
           >
-            <img src={image} alt="map" className="w-full h-full object-cover" />
+            <img
+              loading="lazy"
+              src={image}
+              alt="map"
+              className="w-full h-full object-cover"
+            />
           </motion.div>
 
           <div className="flex flex-wrap items-center gap-6">

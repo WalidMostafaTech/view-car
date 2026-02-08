@@ -114,6 +114,7 @@ const Hero = () => {
             className="aspect-[7/5] mx-auto p-4 md:p-6 bg-linear-to-b from-primary/80 to-primary/20 rounded-3xl"
           >
             <img
+              loading="lazy"
               src={image}
               alt="hero"
               className="w-full h-full object-cover rounded-2xl"

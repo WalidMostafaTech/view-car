@@ -57,6 +57,7 @@ const FAQS = () => {
           className="relative hidden lg:block lg:col-span-2 xl:col-span-3 aspect-square"
         >
           <img
+            loading="lazy"
             src={image}
             alt="faq"
             className="w-full h-full object-cover rounded-xl"

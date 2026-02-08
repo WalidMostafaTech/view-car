@@ -86,6 +86,7 @@ const BlogDetails = () => {
             viewport={{ once: true }}
           >
             <img
+              loading="lazy"
               src={blogsDetails?.image}
               alt={blogsDetails?.title}
               className="w-full h-full object-cover"

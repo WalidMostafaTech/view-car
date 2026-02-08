@@ -83,6 +83,7 @@ const OurFeatures = () => {
               className="w-8 h-8 p-1 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center"
             >
               <img
+                loading="lazy"
                 src={item.icon_url}
                 alt={item.title}
                 className="w-full h-full object-contain"
