@@ -64,7 +64,7 @@ const Hero = () => {
     queryFn: getHero,
   });
 
-  if (isLoading) return <HeroSkeleton />; // يظهر الـ Skeleton أثناء التحميل
+  if (isLoading) return <HeroSkeleton />;
   if (isError || !hero) return null;
 
   return (
@@ -94,12 +94,7 @@ const Hero = () => {
           <motion.p variants={fadeUp}>{hero?.text}</motion.p>
 
           <Link to={hero?.btn1?.url}>
-            <motion.button
-              variants={fadeUp}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="mainBtn"
-            >
+            <motion.button variants={scaleIn} className="mainBtn">
               {hero?.btn1?.text}
             </motion.button>
           </Link>

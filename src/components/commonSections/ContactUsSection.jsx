@@ -183,7 +183,7 @@ const ContactUsSection = () => {
               placeholder={t("ContactUsSection.placeholders.name")}
               value={formData.name}
               onChange={handleChange}
-              className={`text-black w-full p-2 rounded-lg outline-none border-none ${
+              className={`text-black w-full p-2 rounded-lg outline-none border-none duration-300 ${
                 errors.name
                   ? "ring-red-700 ring-2"
                   : "ring-border ring-1 focus:ring-2 focus:ring-primary"
@@ -205,7 +205,7 @@ const ContactUsSection = () => {
               placeholder={t("ContactUsSection.placeholders.email")}
               value={formData.email}
               onChange={handleChange}
-              className={`text-black w-full p-2 rounded-lg outline-none border-none ${
+              className={`text-black w-full p-2 rounded-lg outline-none border-none duration-300 ${
                 errors.email
                   ? "ring-red-700 ring-2"
                   : "ring-border ring-1 focus:ring-2 focus:ring-primary"
@@ -262,7 +262,7 @@ const ContactUsSection = () => {
               placeholder={t("ContactUsSection.placeholders.message")}
               value={formData.message}
               onChange={handleChange}
-              className={`text-black w-full p-2 rounded-lg outline-none border-none min-h-26 ${
+              className={`text-black w-full p-2 rounded-lg outline-none border-none min-h-26 duration-300 ${
                 errors.message
                   ? "ring-red-700 ring-2"
                   : "ring-border ring-1 focus:ring-2 focus:ring-primary"
@@ -322,13 +322,13 @@ const ContactUsSection = () => {
                 <Link
                   to={item.link}
                   target="_blank"
-                  className="flex items-start gap-2 bg-white"
+                  className="flex items-center gap-2 bg-white"
                 >
                   <div className="w-8 h-8 bg-primary-light text-primary text-xl rounded-lg flex items-center justify-center">
                     {item.icon}
                   </div>
 
-                  <div className="space-y-3 leading-0">
+                  <div className="space-y-2 leading-0">
                     <p className="font-bold text-xs text-black">{item.title}</p>
                     <span className="text-[12px]">{item.description}</span>
                   </div>

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getBlogs } from "../../api/blogServices";
 import BlogSkeleton from "../../components/Loading/SkeletonLoading/BlogSkeleton";
 import { motion } from "framer-motion";
+import SeoManager from "../../utils/SeoManager";
 
 const containerVariants = {
   hidden: {},
@@ -32,24 +33,32 @@ const Blog = () => {
   if (isError || !data) return null;
 
   return (
-    <article>
-      <PageHeader title={title} description={subtitle} />
+    <>
+      <SeoManager
+        title={blogs?.seo_title || title}
+        description={blogs?.seo_description || subtitle}
+        keywords={blogs?.seo_keywords}
+      />
 
-      {blogs.length === 0 ? (
-        <EmptyData />
-      ) : (
-        <motion.section
-          className="sectionPadding container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {blogs.map((item) => (
-            <BlogCard key={item.id} item={item} />
-          ))}
-        </motion.section>
-      )}
-    </article>
+      <article>
+        <PageHeader title={title} description={subtitle} />
+
+        {blogs.length === 0 ? (
+          <EmptyData />
+        ) : (
+          <motion.section
+            className="sectionPadding container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {blogs.map((item) => (
+              <BlogCard key={item.id} item={item} />
+            ))}
+          </motion.section>
+        )}
+      </article>
+    </>
   );
 };
 

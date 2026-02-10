@@ -89,7 +89,8 @@ const Banner = () => {
 
             <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.95 }}>
               <Link
-                to={banner?.btn2?.url}
+                // to={banner?.btn2?.url}
+                to={`/blog`}
                 className="py-2 px-4 rounded-lg bg-primary text-white border transition"
               >
                 {banner?.btn2?.text}
